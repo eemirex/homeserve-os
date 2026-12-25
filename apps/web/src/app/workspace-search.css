@@ -1,0 +1,20 @@
+.workspace-search-dialog{width:min(560px,100%);background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 60px #101c2540;overflow:hidden;max-height:85vh;display:flex;flex-direction:column}
+.workspace-search-dialog header{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px 12px;gap:12px}
+.workspace-search-dialog h2{font-family:var(--font-display),sans-serif;font-size:21px;margin:0;letter-spacing:-.035em}
+.workspace-search-dialog header p,.workspace-search-results>p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.workspace-search-dialog button{border:0;background:transparent;color:var(--ink)}
+.workspace-search-input{display:flex;align-items:center;gap:10px;margin:5px 22px 10px;border:1px solid #d8dce3;border-radius:10px;padding:10px 12px;color:#605bd6}
+.workspace-search-input:focus-within{outline:2px solid #716ded;outline-offset:2px}
+.workspace-search-input input{flex:1;min-width:0;border:0;outline:0;font-size:14px;background:transparent;color:var(--ink)}
+.workspace-search-results{overflow:auto;min-height:90px;padding:4px 12px 12px}
+.workspace-search-results>p{padding:12px 10px}
+.workspace-search-results>button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:10px;border-radius:8px}
+.workspace-search-results>button:hover{background:#f4f3ff}
+.workspace-search-results>button span{flex:1;min-width:0}
+.workspace-search-results strong,.workspace-search-results small{display:block}
+.workspace-search-results strong{font-size:14px}
+.workspace-search-results small,.workspace-search-dialog footer{font-size:12px;color:var(--muted)}
+.workspace-search-results em{font-size:11px;font-style:normal;color:#554fc7;background:#efefff;border-radius:20px;padding:4px 8px}
+.workspace-search-dialog footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 22px;background:#fafaf8}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #625fe4;outline-offset:3px}
+@media(max-width:600px){.workspace-search-dialog header{padding:16px 16px 10px}.workspace-search-input{margin-inline:16px}.workspace-search-dialog footer{padding-inline:16px}}

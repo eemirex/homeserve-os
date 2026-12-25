@@ -3,8 +3,8 @@
 import {useMemo,useState} from "react";
 import {AlertCircle,CalendarClock,CheckCircle2,ChevronLeft,ChevronRight,Filter,Mail,MapPin,Phone,RefreshCw,Search,SlidersHorizontal,Sparkles,Workflow,X} from "lucide-react";
 
-type Screen="Dispatch"|"Leads"|"Customers"|"Jobs"|"Payments"|"Automations";
-type Props={view:Screen;setModal:(m:"job"|"ai")=>void;notify:(message:string)=>void};
+export type Screen="Dispatch"|"Leads"|"Customers"|"Jobs"|"Payments"|"Automations";
+type Props={view:Screen;setModal:(m:"job"|"ai")=>void;notify:(message:string)=>void;recoveryActive:boolean;setRecoveryActive:(active:boolean)=>void;initialQuery?:string};
 
 const leads=[
   {name:"Lena Moore",request:"No cooling upstairs",source:"Missed call",score:96,status:"New",age:"2 min ago",initials:"LM"},
@@ -47,11 +47,18 @@ const technicians=[
   {name:"Theo Brooks",initials:"TB",route:"Central route · 1 job",jobs:[{time:"11:00 AM",service:"Panel upgrade",customer:"Ava Martinez",area:"Oak Park"}]}
 ];
 
-export function OperationsScreen({view,setModal,notify}:Props){
-  const [query,setQuery]=useState("");
+export const searchRecords:{title:string;detail:string;view:Screen;terms:string}[]=[
+  ...leads.map(x=>({title:x.name,detail:`${x.request} · ${x.source}`,view:"Leads" as const,terms:Object.values(x).join(" ")})),
+  ...customers.map(x=>({title:x.name,detail:x.address,view:"Customers" as const,terms:Object.values(x).join(" ")})),
+  ...jobs.map(x=>({title:x.id,detail:`${x.service} · ${x.customer}`,view:"Jobs" as const,terms:Object.values(x).join(" ")})),
+  ...invoices.map(x=>({title:x.id,detail:`${x.customer} · ${x.amount}`,view:"Payments" as const,terms:Object.values(x).join(" ")})),
+  ...runs.map(x=>({title:x.workflow,detail:`${x.customer} · ${x.status}`,view:"Automations" as const,terms:Object.values(x).join(" ")}))
+];
+
+export function OperationsScreen({view,setModal,notify,recoveryActive,setRecoveryActive,initialQuery=""}:Props){
+  const [query,setQuery]=useState(initialQuery);
   const [status,setStatus]=useState("All");
   const [range,setRange]=useState<"Day"|"Week">("Day");
-  const [recoveryActive,setRecoveryActive]=useState(true);
   const q=query.trim().toLowerCase();
   const leadRows=useMemo(()=>leads.filter(x=>(status==="All"||x.status===status)&&(!q||[x.name,x.request,x.source,x.status].join(" ").toLowerCase().includes(q))),[q,status]);
   const customerRows=useMemo(()=>customers.filter(x=>!q||Object.values(x).join(" ").toLowerCase().includes(q)),[q]);
